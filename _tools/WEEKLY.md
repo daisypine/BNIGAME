@@ -36,10 +36,9 @@ The homepage shows a meeting as "this week" until 8:30 AM on meeting day, then a
 - `"growth": {"period","rows":[{n,rgi,rgo,v,o,tyfcb,s,b}],"notes"}` → Growth Committee PALMS slides (totals + top 5, then full ranking with breakfast crew highlighted). Build rows from Ken's xlsx.
 - `"education": [{"h","lead","steps":[{"img":"edu/1.jpg","t":"..."}]}]` → walkthrough slides after the Education slide; images live in `agenda/<slug>/edu/`.
 
-## Speaker weeks held back until confirmed (as of 2026-11-30: site shows through Dec 16)
+## Speaker weeks held back until confirmed (as of 2026-12-01: site shows through Dec 16; Dec 2 = Bethany covering for Jeannette, who moved to Dec 9)
 Only confirmed weeks go in `SPEAKERS`, so nothing unconfirmed shows on the site or slides. These are in the sheet but NOT published yet. Add a week back to `SPEAKERS` once its speakers confirm:
 - 2027-01-06: John Jorgensen, Ramji Digumarthi, Ken Wong
-- 2026-12-09 (3rd slot): Jeannette Marsala (out sick 12/2; Bethany Black moved up from 12/9 to cover, confirmed 11/30). Jeannette swapped into Bethany's 12/9 slot, needs to confirm.
-- 2027-02-03: Lino Martire (moved from 12/2 at his request; Jeannette took 12/2 but then got sick; Bethany covered)
+- 2027-02-03: Lino Martire (moved from 12/2 at his request)
 
 When a slot opens up: ask the people already booked in the rotation to move up first, then fill the later spots from there.
