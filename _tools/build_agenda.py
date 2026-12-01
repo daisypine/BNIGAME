@@ -40,8 +40,8 @@ HTML = r"""<!DOCTYPE html>
 html,body{height:100%;background:#fff}
 body{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;overflow:hidden}
 /* stage: 16:9, scales to fill the screen */
-.stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:var(--off)}
-.deck{position:relative;width:1600px;height:900px;background:#fff;transform-origin:center center;box-shadow:0 0 0 1px var(--line);overflow:hidden}
+.stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#fff}
+.deck{position:relative;width:1600px;height:900px;background:#fff;transform-origin:center center;overflow:hidden}
 .slide{position:absolute;inset:0;padding:90px 110px 120px;display:none;flex-direction:column}
 .slide.on{display:flex;animation:in .35s ease}
 @keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
@@ -207,7 +207,8 @@ h1 em,h2 em{font-style:normal;color:var(--red)}
 .r4 ul{list-style:none;margin-top:8px;font-size:19px;line-height:1.5;color:var(--text)}
 /* help + buttons */
 .nav-btn{position:fixed;top:14px;z-index:10;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:15px;font-weight:700;padding:10px 16px;border-radius:999px;cursor:pointer;opacity:.0;transition:opacity .2s}
-body:hover .nav-btn{opacity:.85}
+/* presentation-only view: no hover buttons; arrow keys / clicker / F or double-click for full screen */
+.nav-btn{display:none!important}
 #prev{right:236px}#next{right:176px}#fs{right:18px}
 .back{position:fixed;top:22px;left:18px;z-index:10;font-size:14px;font-weight:700;color:var(--muted);text-decoration:none;opacity:0;transition:opacity .2s}
 body:hover .back{opacity:.9}
@@ -423,6 +424,94 @@ if(CFG.induction){S.push({sec:0,html:K('','New member induction')+'<h1>Welcome t
 S.push({sec:0,html:K('05','Education moment')+'<div class="split" style="margin-top:0;align-items:center"><div><h1>Education <em>moment</em>.</h1><p class="lead">A few minutes to help every member get more out of BNI.</p></div><div class="edu2">'+['Bryan Russell','Shannon Sevor'].map(function(n){return '<div class="feature">'+av(n)+'<span>Education</span><b>'+esc(n)+'</b></div>'}).join('')+'</div></div><div class="grow"></div><div class="givers" style="background:var(--red-soft)"><div class="gg" style="font-size:44px">06 &nbsp;Business cards</div><p>Visitors: these boxes hold our members’ cards. Members: please refill yours.</p></div>'});
 // 5b education walkthrough slides (agenda_config "education")
 if(CFG.education){CFG.education.forEach(function(e){S.push({sec:0,html:K('05',e.kicker||'Education moment')+'<h2>'+e.h+'</h2>'+(e.lead?'<p class="lead" style="margin-top:10px;font-size:26px">'+e.lead+'</p>':'')+'<div class="phones">'+e.steps.map(function(t,i){return '<div class="phone"><img src="'+t.img+'" alt=""><div class="step"><i>'+(t.n||i+1)+'</i><span>'+t.t+'</span></div></div>'}).join('')+'</div>'})})}
+// 5c TYFCB education moment: one slide per reporting type (agenda_config "tyfcb_edu": true)
+if(CFG.tyfcb_edu){(function(){
+var css='<style>'
++'.ty-row{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;margin-top:30px;align-items:stretch}'
++'.ty-rule{font-size:40px;font-weight:700;color:var(--red);line-height:1.2;letter-spacing:-.5px}'
++'.ty-sub{font-size:24px;color:var(--muted);margin-top:14px;line-height:1.4}'
++'.ty-chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}'
++'.ty-chips span{background:var(--off);border-radius:999px;padding:10px 20px;font-size:21px;font-weight:600}'
++'.ty-card{background:var(--off);border-radius:20px;padding:34px 38px;display:flex;flex-direction:column;gap:14px}'
++'.ty-card .lbl{font-size:18px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}'
++'.ty-card .sc{font-size:26px;line-height:1.35}'
++'.ty-line{display:flex;justify-content:space-between;font-size:24px;border-bottom:1px dashed rgba(0,0,0,.18);padding:8px 0}'
++'.ty-no{font-size:30px;color:var(--muted);text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:3px}'
++'.ty-yes{display:flex;align-items:baseline;gap:16px;margin-top:auto;border-top:6px solid var(--red);padding-top:16px}'
++'.ty-yes b{font-size:72px;letter-spacing:-2px;line-height:1;color:var(--red)}'
++'.ty-yes span{font-size:22px;font-weight:600;color:var(--muted)}'
++'.ty-ask{margin-top:auto;background:var(--red-soft);border-radius:18px;padding:20px 30px;font-size:24px;font-weight:600}'
++'.ty-ask i{font-style:normal;color:var(--red);font-weight:700;margin-right:10px}'
++'.ty-flow{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}'
++'.ty-flow div{border-top:6px solid var(--red);padding-top:20px}'
++'.ty-flow b{display:block;font-size:30px;line-height:1.2}'
++'.ty-flow p{font-size:22px;color:var(--muted);margin-top:10px;line-height:1.4}'
++'.ty-flow em{font-style:normal;color:var(--red);font-size:20px;font-weight:700;letter-spacing:2px}'
++'.ty-bank{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:34px}'
++'.ty-bank .ty-card{padding:26px 26px}'
++'.ty-bank h3{font-size:28px}'
++'.ty-bank .ty-yes b{font-size:46px}'
++'.ty-quiz{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:30px}'
++'.ty-quiz .ty-card{flex-direction:row;align-items:center;justify-content:space-between;padding:24px 30px;gap:24px}'
++'.ty-quiz .sc{font-size:23px}'
++'.ty-quiz b{font-size:40px;color:var(--red);white-space:nowrap}'
++'</style>';
+var EK='Education moment';
+function chips(a){return '<div class="ty-chips">'+a.map(function(x){return '<span>'+x+'</span>'}).join('')+'</div>'}
+function cat(o){return K('05',EK)+css+'<h2>'+o.h+'</h2>'
+ +'<div class="ty-row"><div><div class="ty-rule">'+o.rule+'</div><p class="ty-sub">'+o.sub+'</p>'+chips(o.who)+'</div>'
+ +'<div class="ty-card"><div class="lbl">Example</div><div class="sc">'+o.sc+'</div>'
+ +(o.lines||[]).map(function(l){return '<div class="ty-line"><span>'+l[0]+'</span><b>'+l[1]+'</b></div>'}).join('')
+ +(o.no?'<div style="font-size:22px;color:var(--muted)">Not <span class="ty-no">'+o.no+'</span></div>':'')
+ +'<div class="ty-yes"><span>Report</span><b>'+o.yes+'</b></div></div></div>'
+ +'<div class="ty-ask"><i>'+(o.cue||'Ask the room')+'</i>'+o.ask+'</div>'}
+
+// intro
+S.push({sec:0,html:K('05',EK)+css+'<h2>Thank You for Closed Business: <em>what number do I say?</em></h2>'
+ +'<p class="lead" style="margin-top:14px;font-size:28px">It’s not an exact science. The goal is that every BNI chapter worldwide reports the same way, so we recognize the members who pass great referrals and keep our numbers conservative.</p>'
+ +'<div class="ty-flow"><div><em>01</em><b>A member passes you a referral</b><p>Or your business closes from someone they introduced.</p></div>'
+ +'<div><em>02</em><b>The business closes</b><p>The work is sold, signed or paid.</p></div>'
+ +'<div><em>03</em><b>You thank them with a dollar amount</b><p>The amount depends on the type of business you’re in. Four types, next.</p></div></div>'
+ +'<div class="ty-ask"><i>Rule of thumb</i>When in doubt, report the smaller, more conservative number.</div>'});
+
+S.push({sec:0,html:cat({h:'Commission based',rule:'Report your gross commission.',sub:'Not the price of the house, the policy or the loan. Just what you earned.',
+ who:['Realtors','Mortgages','Insurance: P&amp;C, life, health','Investments','Payroll services','Online sales'],
+ sc:'A member refers a buyer to a realtor. The home sells for $1,000,000.',
+ lines:[['Sale price','$1,000,000'],['Realtor’s commission (2.5%)','$25,000']],no:'$1,000,000',yes:'$25,000',
+ ask:'Realtors, mortgage and insurance folks: what does this look like for you?'})});
+
+S.push({sec:0,html:cat({h:'Service providers',rule:'Report the gross amount you charged.',sub:'The full invoice for your service, before your own costs.',
+ who:['Website designers','Attorneys','CPAs','Doctors','Business coaches','Massage therapists','Photographers','Salons &amp; spas','Pest control','Computer services','Title services'],
+ sc:'A member refers a contractor who needs a new website.',
+ lines:[['Website project, as invoiced','$6,500']],yes:'$6,500',
+ cue:'Tip',ask:'If the client signs a monthly retainer, report what has actually been billed so far.'})});
+
+S.push({sec:0,html:cat({h:'Product providers',rule:'Report the total cost to the client.',sub:'Product plus the service to install it — the whole job the client paid for.',
+ who:['Plumbing','Roofing','Flooring','Heating &amp; cooling','General contractors','Printing','Promotional products','Alarm systems','Custom wood products'],
+ sc:'A member refers a homeowner who needs a new roof.',
+ lines:[['Materials','$14,000'],['Installation labor','$8,000']],yes:'$22,000',
+ cue:'Tip',ask:'Product + labor = one number. Don’t report only your labor.'})});
+
+S.push({sec:0,html:K('05',EK)+css+'<h2>Banking</h2>'
+ +'<p class="lead" style="margin-top:10px;font-size:26px">Bankers aren’t paid on the business they bring in, so BNI sets the number for each kind of account.</p>'
+ +'<div class="ty-bank">'
+ +[['Loans','Interest the loan would earn if it went full term','$100K, 5-yr loan at 7%','≈ $18,800'],
+   ['Deposits','10% of the opening amount','Opens an account with $50,000','$5,000'],
+   ['Lines of credit','10% of the line amount','$100,000 HELOC or business line','$10,000'],
+   ['Other services','A flat $250','Merchant services, online banking','$250']]
+  .map(function(b){return '<div class="ty-card"><h3>'+b[0]+'</h3><div class="ty-rule" style="font-size:24px">'+b[1]+'</div><div class="sc" style="font-size:21px;color:var(--muted)">e.g. '+b[2]+'</div><div class="ty-yes"><span>Report</span><b>'+b[3]+'</b></div></div>'}).join('')
+ +'</div><div class="ty-ask"><i>Remember</i>Credit cards count as a line of credit: report 10% of the limit.</div>'});
+
+S.push({sec:0,html:K('05',EK)+css+'<h2>Your turn: <em>what would you report?</em></h2>'
+ +'<p class="lead" style="margin-top:10px;font-size:26px">Read each one out loud and let the room answer first.</p>'
+ +'<div class="ty-quiz">'
+ +[['A mortgage broker closes a $600,000 loan and earns a $9,000 commission.','$9,000'],
+   ['A plumber replaces a water heater: $1,800 unit + $900 install.','$2,700'],
+   ['A CPA prepares a tax return and charges $750.','$750'],
+   ['A referral opens a business checking account at a bank with $20,000.','$2,000']]
+  .map(function(q){return '<div class="ty-card"><div class="sc">'+q[0]+'</div><b>'+q[1]+'</b></div>'}).join('')
+ +'</div><div class="ty-ask"><i>Then</i>Log it in the BNI app as Thank You for Closed Business, and thank the member by name during “I Have.”</div>'});
+})()}
 // 6 intros
 S.push({sec:1,html:K('08','Member introductions')+'<h2>Who you are. What you do. <em>The referral you’re looking for.</em></h2><div class="rules"><div class="rule"><div class="sec">30<small>s</small></div><h3>Members</h3><p>Substitutes give the member’s presentation.</p></div><div class="rule"><div class="sec">10<small>s</small></div><h3>Inviting members</h3><p>Introduce your visitor.</p></div><div class="rule"><div class="sec">15<small>s</small></div><h3>Visitors</h3><p>15–20 seconds about your business.</p></div></div>'});
 // 7 reports
@@ -486,7 +575,7 @@ window.addEventListener('resize',function(){fit();if(!tx)resetTimer()});fit();
 document.addEventListener('keydown',function(e){if(['ArrowRight','PageDown',' ','Enter'].indexOf(e.key)>-1){e.preventDefault();show(idx+1)}else if(['ArrowLeft','PageUp','Backspace'].indexOf(e.key)>-1){e.preventDefault();show(idx-1)}else if(e.key==='Home')show(0);else if(e.key==='End')show(slides.length-1);else if(e.key==='f'||e.key==='F')toggleFs();else if(e.key==='t'||e.key==='T')startTimer()});
 document.getElementById('prev').onclick=function(){show(idx-1)};document.getElementById('next').onclick=function(){show(idx+1)};
 function toggleFs(){if(!document.fullscreenElement)document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();else document.exitFullscreen()}
-document.getElementById('fs').onclick=toggleFs;
+document.getElementById('fs').onclick=toggleFs;document.addEventListener('dblclick',function(){if(!document.documentElement.classList.contains('m'))toggleFs()});
 var tx=null;function resetTimer(){clearInterval(tx);tx=null;var r=document.getElementById('ring');if(!r)return;r.classList.remove('done');document.getElementById('tnum').textContent='15';document.getElementById('tlbl').textContent=document.documentElement.classList.contains('m')?'Tap to start':'Press T to start';document.getElementById('arc').style.strokeDashoffset=0}
 function startTimer(){var r=document.getElementById('ring');if(!r||(!r.closest('.slide.on')&&!document.documentElement.classList.contains('m')))return;resetTimer();var end=Date.now()+15000;document.getElementById('tlbl').textContent='seconds';
  tx=setInterval(function(){var left=Math.max(0,end-Date.now());document.getElementById('tnum').textContent=Math.ceil(left/1000);document.getElementById('arc').style.strokeDashoffset=339.3*(1-left/15000);

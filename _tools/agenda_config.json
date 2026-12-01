@@ -1300,7 +1300,7 @@
   }
  },
  "2026-12-02": {
-  "tyfcb": true,
+  "tyfcb": false,
   "events": [
    {
     "date": "2026-12-02",
@@ -1351,6 +1351,7 @@
     "place": "Dark week \u00b7 back Jan 6",
     "host": ""
    }
-  ]
+  ],
+  "tyfcb_edu": true
  }
 }
