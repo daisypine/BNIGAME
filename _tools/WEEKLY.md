@@ -31,15 +31,15 @@ The homepage shows a meeting as "this week" until 8:30 AM on meeting day, then a
 5. Commit + push to `main` (`_tools/` changes too, so state carries over). Wait ~60 s and check the live pages.
 
 ## Optional per-meeting slides (`agenda_config.json`)
+- `"cardsReminder": true` → "Refill your business cards" slide after visitors leave (off by default).
 - `"induction": true` → "New member induction" slide after leadership reports (no names).
 - `"presentations": {"Name": "url or empty"}` → one slide per speaker after "today's speakers", with an "Open presentation" button when a URL is set.
 - `"growth": {"period","rows":[{n,rgi,rgo,v,o,tyfcb,s,b}],"notes"}` → Growth Committee PALMS slides (totals + top 5, then full ranking with breakfast crew highlighted). Build rows from Ken's xlsx.
 - `"education": [{"h","lead","steps":[{"img":"edu/1.jpg","t":"..."}]}]` → walkthrough slides after the Education slide; images live in `agenda/<slug>/edu/`.
-- `"tyfcb_edu": true` → 6-slide Thank You for Closed Business education moment after the Education slide (intro, commission, service, product, banking, quiz). Use instead of `"tyfcb"` (the single end-of-meeting slide).
+- `"tyfcb_edu": true` → 5-slide Thank You for Closed Business education moment after the Education slide (intro, commission, service, product, banking). Use instead of `"tyfcb"` (the single end-of-meeting slide).
 
-## Speaker weeks held back until confirmed (as of 2026-12-01: site shows through Dec 16; Dec 2 = Bethany covering for Jeannette, who moved to Dec 9)
+## Speaker weeks held back until confirmed (as of 2026-12-01: site shows through Jan 6 (added at Daisy's request); Dec 2 = Bethany covering for Jeannette, who moved to Dec 9)
 Only confirmed weeks go in `SPEAKERS`, so nothing unconfirmed shows on the site or slides. These are in the sheet but NOT published yet. Add a week back to `SPEAKERS` once its speakers confirm:
-- 2027-01-06: John Jorgensen, Ramji Digumarthi, Ken Wong
 - 2027-02-03: Lino Martire (moved from 12/2 at his request)
 
 When a slot opens up: ask the people already booked in the rotation to move up first, then fill the later spots from there.

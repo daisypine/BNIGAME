@@ -468,11 +468,9 @@ function cat(o){return K('05',EK)+css+'<h2>'+o.h+'</h2>'
 
 // intro
 S.push({sec:0,html:K('05',EK)+css+'<h2>Thank You for Closed Business: <em>what number do I say?</em></h2>'
- +'<p class="lead" style="margin-top:14px;font-size:28px">It’s not an exact science. The goal is that every BNI chapter worldwide reports the same way, so we recognize the members who pass great referrals and keep our numbers conservative.</p>'
- +'<div class="ty-flow"><div><em>01</em><b>A member passes you a referral</b><p>Or your business closes from someone they introduced.</p></div>'
- +'<div><em>02</em><b>The business closes</b><p>The work is sold, signed or paid.</p></div>'
- +'<div><em>03</em><b>You thank them with a dollar amount</b><p>The amount depends on the type of business you’re in. Four types, next.</p></div></div>'
- +'<div class="ty-ask"><i>Rule of thumb</i>When in doubt, report the smaller, more conservative number.</div>'});
+ +'<div class="ty-flow" style="margin-top:70px"><div><em>01</em><b style="font-size:40px">A member passes you a referral</b></div>'
+ +'<div><em>02</em><b style="font-size:40px">The business closes</b></div>'
+ +'<div><em>03</em><b style="font-size:40px">You thank them with a dollar amount</b></div></div>'});
 
 S.push({sec:0,html:cat({h:'Commission based',rule:'Report your gross commission.',sub:'Not the price of the house, the policy or the loan. Just what you earned.',
  who:['Realtors','Mortgages','Insurance: P&amp;C, life, health','Investments','Payroll services','Online sales'],
@@ -501,16 +499,6 @@ S.push({sec:0,html:K('05',EK)+css+'<h2>Banking</h2>'
    ['Other services','A flat $250','Merchant services, online banking','$250']]
   .map(function(b){return '<div class="ty-card"><h3>'+b[0]+'</h3><div class="ty-rule" style="font-size:24px">'+b[1]+'</div><div class="sc" style="font-size:21px;color:var(--muted)">e.g. '+b[2]+'</div><div class="ty-yes"><span>Report</span><b>'+b[3]+'</b></div></div>'}).join('')
  +'</div><div class="ty-ask"><i>Remember</i>Credit cards count as a line of credit: report 10% of the limit.</div>'});
-
-S.push({sec:0,html:K('05',EK)+css+'<h2>Your turn: <em>what would you report?</em></h2>'
- +'<p class="lead" style="margin-top:10px;font-size:26px">Read each one out loud and let the room answer first.</p>'
- +'<div class="ty-quiz">'
- +[['A mortgage broker closes a $600,000 loan and earns a $9,000 commission.','$9,000'],
-   ['A plumber replaces a water heater: $1,800 unit + $900 install.','$2,700'],
-   ['A CPA prepares a tax return and charges $750.','$750'],
-   ['A referral opens a business checking account at a bank with $20,000.','$2,000']]
-  .map(function(q){return '<div class="ty-card"><div class="sc">'+q[0]+'</div><b>'+q[1]+'</b></div>'}).join('')
- +'</div><div class="ty-ask"><i>Then</i>Log it in the BNI app as Thank You for Closed Business, and thank the member by name during “I Have.”</div>'});
 })()}
 // 6 intros
 S.push({sec:1,html:K('08','Member introductions')+'<h2>Who you are. What you do. <em>The referral you’re looking for.</em></h2><div class="rules"><div class="rule"><div class="sec">30<small>s</small></div><h3>Members</h3><p>Substitutes give the member’s presentation.</p></div><div class="rule"><div class="sec">10<small>s</small></div><h3>Inviting members</h3><p>Introduce your visitor.</p></div><div class="rule"><div class="sec">15<small>s</small></div><h3>Visitors</h3><p>15–20 seconds about your business.</p></div></div>'});
@@ -548,15 +536,13 @@ var hosts=['Colin Clancy','Joseph Barghouthi','Mike Caulkins'];
 S.push({sec:3,html:K('18','Visitor statement')+'<div class="split"><div><h2>Thank you for <em>joining us</em>.</h2><p class="lead">We hope today showed how our chapter can help you grow your business. Please gather your belongings and meet our visitor hosts at the front of the restaurant.</p><div style="margin-top:34px">'+qrCard()+'</div></div><div class="hosts">'+hosts.map(function(h){return '<div class="host">'+av(h)+'<b>'+esc(h)+'</b></div>'}).join('')+'</div></div>'});
 // 13 door prize
 S.push({sec:4,html:K('19','Door prize drawing')+'<h1>Door <em>prize</em> drawing.</h1><p class="lead">Thank you to today’s speakers for this week’s prizes.</p><div class="prize-row">'+cur.names.map(function(n){var m=find(n);return '<div class="spk" style="padding:28px 20px">'+av(m.Name).replace('class="av"','class="av" style="width:120px;height:120px;font-size:38px"')+'<b style="font-size:28px">'+esc(m.Name)+'</b><div class="co">'+esc(m.Company)+'</div></div>'}).join('')+'</div>'});
-// 12b business card reminder (after visitors leave)
-S.push({sec:4,html:K('','Members reminder')+'<h2>Please <em>refill your business cards</em> in the box.</h2><p class="lead">Visitors have headed out &mdash; take a minute to restock your slot so visitors can always grab your card.</p><div class="cards9">'+['Lino Martire','Marcus Araiza','Joseph Barghouthi','Daisy Pineda','Sailosi Taunaholo','Edward Ciccarelli','Keith Nisby','Jeannette Marsala'].map(function(n){return '<div class="host">'+av(n)+'<b>'+esc(n)+'</b></div>'}).join('')+'</div>'});
+// 12b business card reminder (after visitors leave) (agenda_config "cardsReminder": true)
+if(CFG.cardsReminder)S.push({sec:4,html:K('','Members reminder')+'<h2>Please <em>refill your business cards</em> in the box.</h2><p class="lead">Visitors have headed out &mdash; take a minute to restock your slot so visitors can always grab your card.</p><div class="cards9">'+['Lino Martire','Marcus Araiza','Joseph Barghouthi','Daisy Pineda','Sailosi Taunaholo','Edward Ciccarelli','Keith Nisby','Jeannette Marsala'].map(function(n){return '<div class="host">'+av(n)+'<b>'+esc(n)+'</b></div>'}).join('')+'</div>'});
 // 14 recognition
 S.push({sec:4,html:K('20','Trophy &amp; recognition')+'<div class="split" style="margin-top:20px;align-items:center;grid-template-columns:1.4fr 1fr"><div><h1>Member <em>recognition</em>.</h1><p class="lead">Celebrating the members who make Givers Gain real.</p></div><div class="trophy"><svg width="190" height="190" viewBox="0 0 24 24" fill="none" stroke="#C4242A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h2.5a1.5 1.5 0 0 1 1.5 1.5V7a4 4 0 0 1-4 4M7 5H4.5A1.5 1.5 0 0 0 3 6.5V7a4 4 0 0 0 4 4"/></svg></div></div>'});
-// 15 announcements
-S.push({sec:4,html:K('21','Announcements &amp; reminders')+'<h2>Before you head out.</h2><div class="check"><div><i>1</i>Register your substitutes and visitors in advance.</div><div><i>2</i>Follow up on referrals and schedule your one-to-ones.</div><div><i>3</i>Clean up your area before leaving.</div></div><p class="hint" style="margin-top:auto">Events and speaker dates are on the BAND calendar.</p>'});
 // 16 close
 var nxt=up[1];var nd=nxt?sd(nxt.date):null;
-S.push({sec:4,cls:'close-slide',html:K('22','Closing','8:30 AM')+'<h1>Thank you for practicing Givers Gain.</h1><p class="lead">Thank you for showing up for each other.</p><div class="nextmtg"><div>Next meeting<b>'+(nd?fmt(nd,{weekday:'long',month:'long',day:'numeric'}):'Next Wednesday')+', 7:00 AM</b></div>'+(nxt?'<div>Next week’s speakers<b>'+nxt.names.map(function(n){return esc(find(n).Name.split(' ')[0])}).join(', ')+'</b></div>':'')+'</div>'});
+S.push({sec:4,cls:'close-slide',html:K('21','Closing','8:30 AM')+'<h1>Thank you for practicing Givers Gain.</h1><p class="lead">Thank you for showing up for each other. Please clean up your area before you head out.</p><div class="nextmtg"><div>Next meeting<b>'+(nd?fmt(nd,{weekday:'long',month:'long',day:'numeric'}):'Next Wednesday')+', 7:00 AM</b></div>'+(nxt?'<div>Next week’s speakers<b>'+nxt.names.map(function(n){return esc(find(n).Name.split(' ')[0])}).join(', ')+'</b></div>':'')+'</div>'});
 
 var deck=document.getElementById('deck');
 deck.innerHTML='<div class="top"><a class="brand" href="'+ROOT+'"><img src="'+LOGO+'" alt="BNI"><span class="site">bnipremierchapter.com</span></a><span>'+fmt(mdate,{weekday:'long',month:'long',day:'numeric'})+'</span></div>'+S.map(function(s,i){return '<section class="slide '+(s.cls||'')+'" data-i="'+i+'">'+s.html+'</section>'}).join('')+'<div class="bar" id="bar">'+SECTIONS.map(function(s,i){return '<div class="sec" data-s="'+i+'"><span class="lbl">'+s[0]+(s[1]?' &middot; '+s[1]:'')+'</span></div>'}).join('')+'<span class="count" id="count"></span></div>';
