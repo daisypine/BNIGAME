@@ -1837,6 +1837,10 @@
      "b": true
     }
    ]
-  }
+  },
+  "networkers": [
+   "John Jorgensen",
+   "Mario Renteria"
+  ]
  }
 }
