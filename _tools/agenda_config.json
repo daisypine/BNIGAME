@@ -1836,7 +1836,8 @@
      "s": 0.1111,
      "b": true
     }
-   ]
+   ],
+   "noSummary": true
   },
   "networkers": [
    "John Jorgensen",
