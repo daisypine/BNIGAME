@@ -32,6 +32,7 @@ The homepage shows a meeting as "this week" until 8:30 AM on meeting day, then a
 
 ## Optional per-meeting slides (`agenda_config.json`)
 - `"cardsReminder": true` → "Refill your business cards" slide after visitors leave (off by default).
+- `"powerPartners": {"lead", "items":[{"t","why"}]}` → "Power Partners we're looking for" slide under the Membership report. Check the official BNI member list first so no filled seat is asked for (internal-only seats count too: Sean McCarthy is moving to Property Manager and Dennis Killen is coming back as Handyman).
 - `"induction": true` → "New member induction" slide after leadership reports (no names).
 - `"presentations": {"Name": "url or empty"}` → one slide per speaker after "today's speakers", with an "Open presentation" button when a URL is set.
 - `"growth": {"period","rows":[{n,rgi,rgo,v,o,tyfcb,s,b}],"notes"}` → Growth Committee PALMS slides (totals + top 5, then full ranking with breakfast crew highlighted). Build rows from Ken's xlsx.

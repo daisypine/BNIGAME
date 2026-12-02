@@ -1875,6 +1875,35 @@
     "place": "Dark week \u00b7 back Jan 6",
     "host": ""
    }
-  ]
+  ],
+  "powerPartners": {
+   "lead": "One seat per profession. Know someone great in one of these? Invite them as your visitor.",
+   "items": [
+    {
+     "t": "CPA / Tax Preparer",
+     "why": "Sees every business owner's books. Feeds our attorneys, insurance, financial advisors, lending and merchant services."
+    },
+    {
+     "t": "Escrow / Title Officer",
+     "why": "In the middle of every home sale. Feeds our realtor, mortgage lenders, real estate law, movers and insurance."
+    },
+    {
+     "t": "Home Stager / Interior Designer",
+     "why": "Gets the call before a home lists. Feeds our realtor, painter, window treatments, organizer, estate sales and movers."
+    },
+    {
+     "t": "Landscaper",
+     "why": "Curb appeal and outdoor projects. Feeds our realtor, general contractor, roofing, solar and handyman."
+    },
+    {
+     "t": "Kitchen & Bath / Countertops",
+     "why": "Remodel jobs pull in the whole trades team: contractor, plumbing, electrical, painting and restoration."
+    },
+    {
+     "t": "Massage or Physical Therapist",
+     "why": "Rounds out health & wellness alongside our chiropractor, personal trainer, in-home care and senior placement."
+    }
+   ]
+  }
  }
 }
