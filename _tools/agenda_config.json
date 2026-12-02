@@ -1843,5 +1843,38 @@
    "John Jorgensen",
    "Mario Renteria"
   ]
+ },
+ "2026-12-09": {
+  "tyfcb": false,
+  "events": [
+   {
+    "date": "2026-12-09",
+    "title": "BNI Senior Power Team Meeting",
+    "time": "9:30 AM",
+    "place": "Marsala Law Firm",
+    "host": "Jeannette Marsala"
+   },
+   {
+    "date": "2026-12-11",
+    "title": "Nexus Networking",
+    "time": "5:30 \u2013 9:00 PM",
+    "place": "271 Kennedy",
+    "host": "Maria Nunez"
+   },
+   {
+    "date": "2026-12-23",
+    "title": "No chapter meeting (holiday break)",
+    "time": "",
+    "place": "Dark week",
+    "host": ""
+   },
+   {
+    "date": "2026-12-30",
+    "title": "No chapter meeting (holiday break)",
+    "time": "",
+    "place": "Dark week \u00b7 back Jan 6",
+    "host": ""
+   }
+  ]
  }
 }
