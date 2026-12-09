@@ -424,6 +424,29 @@ if(CFG.induction){S.push({sec:0,html:K('','New member induction')+'<h1>Welcome t
 S.push({sec:0,html:K('05','Education moment')+'<div class="split" style="margin-top:0;align-items:center"><div><h1>Education <em>moment</em>.</h1><p class="lead">A few minutes to help every member get more out of BNI.</p></div><div class="edu2">'+['Bryan Russell','Shannon Sevor'].map(function(n){return '<div class="feature">'+av(n)+'<span>Education</span><b>'+esc(n)+'</b></div>'}).join('')+'</div></div><div class="grow"></div><div class="givers" style="background:var(--red-soft)"><div class="gg" style="font-size:44px">06 &nbsp;Business cards</div><p>Visitors: these boxes hold our members’ cards. Members: please refill yours.</p></div>'});
 // 5b education walkthrough slides (agenda_config "education")
 if(CFG.education){CFG.education.forEach(function(e){S.push({sec:0,html:K('05',e.kicker||'Education moment')+'<h2>'+e.h+'</h2>'+(e.lead?'<p class="lead" style="margin-top:10px;font-size:26px">'+e.lead+'</p>':'')+'<div class="phones">'+e.steps.map(function(t,i){return '<div class="phone"><img src="'+t.img+'" alt=""><div class="step"><i>'+(t.n||i+1)+'</i><span>'+t.t+'</span></div></div>'}).join('')+'</div>'})})}
+// 5d card-style education slides (agenda_config "edu_cards": [{num,h,lead,cards:[{big,t,s}],arrows,note,take:{cue,text},links:[{t,url}]}])
+if(CFG.edu_cards){(function(){
+var css='<style>'
++'.ec-row{display:flex;gap:22px;margin-top:44px;align-items:stretch}'
++'.ec-card{flex:1;background:var(--off);border-radius:20px;padding:30px 30px;border-top:6px solid var(--red);display:flex;flex-direction:column;gap:10px}'
++'.ec-card .big{font-size:64px;font-weight:700;color:var(--red);letter-spacing:-2px;line-height:1}'
++'.ec-card b{font-size:32px;line-height:1.2}'
++'.ec-card p{font-size:22px;color:var(--muted);line-height:1.4}'
++'.ec-arrow{align-self:center;font-size:48px;color:var(--red);font-weight:700}'
++'.ec-note{font-size:28px;font-weight:600;margin-top:34px}'
++'.ec-take{margin-top:auto;background:var(--red-soft);border-radius:18px;padding:22px 30px;font-size:26px;font-weight:600;display:flex;align-items:center;gap:20px;flex-wrap:wrap}'
++'.ec-take i{font-style:normal;color:var(--red);font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:20px}'
++'.ec-links{display:flex;gap:14px;margin-left:auto}'
++'.ec-links a{background:#fff;border:2px solid var(--red);color:var(--red);border-radius:999px;padding:8px 20px;font-size:20px;font-weight:700;text-decoration:none}'
++'</style>';
+CFG.edu_cards.forEach(function(e){
+ var cards=e.cards.map(function(c){return '<div class="ec-card">'+(c.big?'<div class="big">'+c.big+'</div>':'')+'<b>'+c.t+'</b>'+(c.s?'<p>'+c.s+'</p>':'')+'</div>'});
+ S.push({sec:0,html:K('05',e.kicker||'Education moment')+css+'<h2>'+(e.num?'<span style="color:var(--red)">'+e.num+'</span> &nbsp;':'')+e.h+'</h2>'
+  +(e.lead?'<p class="lead" style="margin-top:10px;font-size:28px">'+e.lead+'</p>':'')
+  +'<div class="ec-row">'+cards.join(e.arrows?'<div class="ec-arrow">&rarr;</div>':'')+'</div>'
+  +(e.note?'<div class="ec-note">'+e.note+'</div>':'')
+  +(e.take?'<div class="ec-take"><i>'+e.take.cue+'</i><span>'+e.take.text+'</span>'+(e.links?'<div class="ec-links">'+e.links.map(function(l){return '<a href="'+l.url+'" target="_blank" rel="noopener">'+l.t+' &#8599;</a>'}).join('')+'</div>':'')+'</div>':'')})
+})})()}
 // 5c TYFCB education moment: one slide per reporting type (agenda_config "tyfcb_edu": true)
 if(CFG.tyfcb_edu){(function(){
 var css='<style>'

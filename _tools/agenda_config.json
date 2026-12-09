@@ -1904,6 +1904,106 @@
      "why": "Rounds out health & wellness alongside our chiropractor, personal trainer, in-home care and senior placement."
     }
    ]
-  }
+  },
+  "edu_cards": [
+   {
+    "kicker": "Education moment &middot; Shannon Sevor",
+    "num": "01",
+    "h": "The power of the <em>1-to-1</em>.",
+    "lead": "Turn fellow members into trusted referral partners.",
+    "arrows": true,
+    "cards": [
+     {
+      "t": "Visibility",
+      "s": "Know me"
+     },
+     {
+      "t": "Credibility",
+      "s": "Trust me"
+     },
+     {
+      "t": "Profitability",
+      "s": "Refer business"
+     }
+    ],
+    "note": "Two intentional meetings: &nbsp;GAINS first &nbsp;&rarr;&nbsp; Referral Worksheet next",
+    "take": {
+     "cue": "Takeaway",
+     "text": "Don\u2019t just meet. Build trust."
+    }
+   },
+   {
+    "kicker": "Education moment &middot; Shannon Sevor",
+    "num": "02",
+    "h": "1st meeting: <em>The GAINS Exchange</em>.",
+    "lead": "Complete and exchange your profiles before you meet.",
+    "cards": [
+     {
+      "big": "G",
+      "t": "Goals",
+      "s": "What are you working toward?"
+     },
+     {
+      "big": "A",
+      "t": "Accomplishments",
+      "s": "What are you proud of?"
+     },
+     {
+      "big": "I",
+      "t": "Interests",
+      "s": "What do we have in common?"
+     },
+     {
+      "big": "N",
+      "t": "Networks",
+      "s": "Who do you know?"
+     },
+     {
+      "big": "S",
+      "t": "Skills",
+      "s": "What are your strengths?"
+     }
+    ],
+    "take": {
+     "cue": "Takeaway",
+     "text": "Know the person before you refer the business."
+    }
+   },
+   {
+    "kicker": "Education moment &middot; Shannon Sevor",
+    "num": "03",
+    "h": "2nd meeting: <em>The Referral Worksheet</em>.",
+    "lead": "Bring two copies. Interview each other \u2014 do not fill it out alone.",
+    "cards": [
+     {
+      "t": "WHO?",
+      "s": "Ideal client + priority service"
+     },
+     {
+      "t": "WHAT?",
+      "s": "Referral triggers + 2 open questions"
+     },
+     {
+      "t": "WHO ELSE?",
+      "s": "Potential power partners + specific names"
+     }
+    ],
+    "note": "Leave with a specific ask: name &bull; title &bull; company &bull; location",
+    "take": {
+     "cue": "This week",
+     "text": "Download from BAND. Book a 1-to-1. Follow through."
+    },
+    "links": [
+     {
+      "t": "GAINS profile",
+      "url": "https://drive.google.com/file/d/1tQMXyK4yT9Cx6A7wmYeVLgTDA_FhnChM/view?usp=drive_link"
+     },
+     {
+      "t": "Referral worksheet",
+      "url": "https://drive.google.com/file/d/1M1CgHqwydqSOi7EpJBo13fdgyD2uq8vm/view?usp=drive_link"
+     }
+    ]
+   }
+  ]
  }
 }
