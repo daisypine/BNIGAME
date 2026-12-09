@@ -291,7 +291,11 @@ var SPEAKERS=[
  {date:"2026-12-02",names:["Bethany Black","Jennifer Isensee","John Wheeler"]},
  {date:"2026-12-09",names:["Michael McIlrath","Mario Renteria","Jeannette Marsala"]},
  {date:"2026-12-16",names:["Robert Min","Jay Shergill","Bryan Russell"]},
- {date:"2027-01-06",names:["John Jorgensen","Ramji Digumarthi","Ken Wong"]}
+ {date:"2027-01-06",names:["John Jorgensen","Ramji Digumarthi","Ken Wong"]},
+ {date:"2027-01-13",names:["Edward Ciccarelli","Elliot Foad","Vijay Ubhayaker"]},
+ {date:"2027-01-20",names:["Maria Nunez","Hubert Gotuaco","Aman Thakral"]},
+ {date:"2027-01-27",names:["Denise Artache","Sonia Shah","Colin Clancy"]},
+ {date:"2027-02-03",names:["Lino Martire","Elizabeth Popova","Orlando Nevarez"]}
 ];
 
 var all=MEMBERS.slice().sort(function(a,b){return a.Name.localeCompare(b.Name)});var activeFilter='all';
