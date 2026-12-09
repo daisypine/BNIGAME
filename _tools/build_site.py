@@ -4,7 +4,7 @@ src, logo, out = sys.argv[1], sys.argv[2], sys.argv[3]
 orig = open(src, encoding="utf-8").read()
 members_line = re.search(r'var MEMBERS=\[.*?\];', orig, re.S).group(0)
 import json as _json
-REMOVED_MEMBERS = {"Casey Li", "Francie Schildhauer", "Giti Majdy", "Michael Balistreri", "Angela Cearns", "Shawna Rodriguez", "Linda Tang"}
+REMOVED_MEMBERS = {"Casey Li", "Francie Schildhauer", "Giti Majdy", "Michael Balistreri", "Angela Cearns", "Shawna Rodriguez", "Linda Tang", "Elizabeth Popova"}
 _m = _json.loads(members_line[len("var MEMBERS="):-1])
 _m = [x for x in _m if x["Name"] not in REMOVED_MEMBERS]
 _m.append({"Name": "Marco Cerda", "Classification": "Insulation", "Contact Sphere": "Construction", "Company": "Insul-Techs Inc", "Phone": "707-287-5657", "Email": "", "Website": ""})
@@ -295,7 +295,7 @@ var SPEAKERS=[
  {date:"2027-01-13",names:["Edward Ciccarelli","Elliot Foad","Vijay Ubhayaker"]},
  {date:"2027-01-20",names:["Maria Nunez","Hubert Gotuaco","Aman Thakral"]},
  {date:"2027-01-27",names:["Denise Artache","Sonia Shah","Colin Clancy"]},
- {date:"2027-02-03",names:["Lino Martire","Elizabeth Popova","Orlando Nevarez"]}
+ {date:"2027-02-03",names:["Lino Martire","Orlando Nevarez","Sean McCarthy"]}
 ];
 
 var all=MEMBERS.slice().sort(function(a,b){return a.Name.localeCompare(b.Name)});var activeFilter='all';
