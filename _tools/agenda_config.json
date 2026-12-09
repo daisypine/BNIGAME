@@ -2037,5 +2037,38 @@
    "John Jorgensen",
    "Mario Renteria"
   ]
+ },
+ "2026-12-16": {
+  "tyfcb": false,
+  "events": [
+   {
+    "date": "2026-12-17",
+    "title": "HubSpot Holiday Connect",
+    "time": "5:00 \u2013 6:30 PM",
+    "place": "",
+    "host": "Aman Thakral"
+   },
+   {
+    "date": "2026-12-18",
+    "title": "BNI Premiere Holiday Party",
+    "time": "6:30 \u2013 9:30 PM",
+    "place": "The Villages Golf & Country Club \u00b7 RSVP required",
+    "host": "Roxanne Salazar"
+   },
+   {
+    "date": "2026-12-23",
+    "title": "No chapter meeting (holiday break)",
+    "time": "",
+    "place": "Dark week",
+    "host": ""
+   },
+   {
+    "date": "2026-12-30",
+    "title": "No chapter meeting (holiday break)",
+    "time": "",
+    "place": "Dark week \u00b7 back Jan 6",
+    "host": ""
+   }
+  ]
  }
 }
