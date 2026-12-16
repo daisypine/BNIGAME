@@ -321,7 +321,7 @@ function initSpeakers(){var t=new Date();t.setHours(0,0,0,0);
  document.getElementById('sp-date').textContent=(d.getTime()===t.getTime()?'Today, ':'')+d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
  document.getElementById('sp-grid').innerHTML=cur.names.map(function(n,i){var m=spFind(n);
   return '<div class="sp-card">'+avatar(m.Name)+'<div><div class="sp-tag">Speaker '+(i+1)+'</div><div class="sp-name">'+esc(m.Name)+'</div>'+(m.Classification?'<div class="sp-class">'+esc(m.Classification)+'</div>':'')+(m.Company?'<div class="sp-co">'+esc(m.Company)+'</div>':'')+'</div></div>'}).join('');
- var rest=up.slice(1,6);
+ var rest=up.slice(1,4);
  if(rest.length){document.getElementById('sp-list').innerHTML=rest.map(function(w){var x=spDate(w.date);
   return '<div class="next-item"><div class="cal"><div class="cal-m">'+x.toLocaleDateString('en-US',{month:'short'})+'</div><div class="cal-d">'+x.getDate()+'</div></div><div class="next-names">'+w.names.map(function(n){var m=spFind(n);var what=(m.Classification?'<b>'+esc(m.Classification)+'</b>':'')+(m.Classification&&m.Company?' &middot; ':'')+(m.Company?esc(m.Company):'');return '<div class="np">'+avatar(m.Name)+'<div style="min-width:0"><div class="np-name">'+esc(m.Name)+'</div>'+(what?'<div class="np-what">'+what+'</div>':'')+'</div></div>'}).join('')+'</div></div>'}).join('')}
  else document.getElementById('sp-next').style.display='none';

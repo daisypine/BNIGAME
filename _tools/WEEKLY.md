@@ -20,6 +20,8 @@ Needs: `pip install qrcode playwright` (Chromium already present in Claude's clo
 Slug format: full lowercase month + day, e.g. `november4`, `december16`, `january6`.
 Never rebuild a past meeting's agenda — those are frozen archives.
 
+## Speaker lists show only the next three weeks (site and agenda), per Daisy Dec 15 2026
+
 ## The site rolls over by itself
 The homepage shows a meeting as "this week" until 8:30 AM on meeting day, then automatically switches to the next week. No rebuild needed for that.
 
