@@ -2071,29 +2071,9 @@
    }
   ],
   "presentations": {
-   "Robert Min": "",
+   "Robert Min": "pres/bob-min-401k-referrals.pdf",
    "John Jorgensen": "",
-   "Bryan Russell": ""
-  },
-  "decks": {
-   "Robert Min": [
-    "deck/min-1.jpg",
-    "deck/min-2.jpg",
-    "deck/min-3.jpg",
-    "deck/min-4.jpg",
-    "deck/min-5.jpg",
-    "deck/min-6.jpg",
-    "deck/min-7.jpg"
-   ],
-   "Bryan Russell": [
-    "deck/russell-1.jpg",
-    "deck/russell-2.jpg",
-    "deck/russell-3.jpg",
-    "deck/russell-4.jpg",
-    "deck/russell-5.jpg",
-    "deck/russell-6.jpg",
-    "deck/russell-7.jpg"
-   ]
+   "Bryan Russell": "pres/bryan-russell-purchase-vs-refinance.pdf"
   },
   "edu_cards": [
    {
@@ -2165,7 +2145,13 @@
     "take": {
      "cue": "Insider tip",
      "text": "Know the rules. Stay in the green."
-    }
+    },
+    "links": [
+     {
+      "t": "Shannon's slides",
+      "url": "pres/shannon-sevor-lifelong-learning.pdf"
+     }
+    ]
    }
   ],
   "growth": {
