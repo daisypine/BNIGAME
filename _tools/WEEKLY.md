@@ -39,6 +39,9 @@ The homepage shows a meeting as "this week" until 8:30 AM on meeting day, then a
 - `"education": [{"h","lead","steps":[{"img":"edu/1.jpg","t":"..."}]}]` → walkthrough slides after the Education slide; images live in `agenda/<slug>/edu/`.
 - `"tyfcb_edu": true` → 5-slide Thank You for Closed Business education moment after the Education slide (intro, commission, service, product, banking). Use instead of `"tyfcb"` (the single end-of-meeting slide).
 
+- `"decks": {"Name": ["deck/x-1.jpg", ...]}` → the speaker's own slides shown inline right after their presentation slide (one image per slide, clicker-friendly). Make them with `soffice --headless --convert-to pdf deck.pptx` then `pdftoppm -r 110 -png`, saved as JPG in `agenda/<slug>/deck/`.
+- `"after_events": [{"kicker","img"} | {"kicker","h","lead","table":{"rows":[[name, text]],"note"}}]` → extra slides right after Events (party flyer, potluck list, etc.).
+
 ## Speaker weeks held back until confirmed (as of 2026-12-01: site shows through Jan 6 (added at Daisy's request); Dec 2 = Bethany covering for Jeannette, who moved to Dec 9)
 Only confirmed weeks go in `SPEAKERS`, so nothing unconfirmed shows on the site or slides. These are in the sheet but NOT published yet. Add a week back to `SPEAKERS` once its speakers confirm:
 - 2027-02-03: Lino Martire (moved from 12/2 at his request)

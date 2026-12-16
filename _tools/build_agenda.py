@@ -43,6 +43,9 @@ body{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);-w
 .stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#fff}
 .deck{position:relative;width:1600px;height:900px;background:#fff;transform-origin:center center;overflow:hidden}
 .slide{position:absolute;inset:0;padding:90px 110px 120px;display:none;flex-direction:column}
+.slide.deckslide{padding:72px 40px 70px;align-items:center;justify-content:center;background:#fff}
+.slide.deckslide img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px}
+html.m .slide.deckslide{padding:8px}
 .slide.on{display:flex;animation:in .35s ease}
 @keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 /* chrome */
@@ -545,6 +548,12 @@ if(CFG.events&&CFG.events.length){(function(){var MAX=8,pages=[],cur=[],months=[
 CFG.events.forEach(function(e){var m=e.date.slice(0,7);if(m!==mk){if(grp.length)months.push(grp);grp=[];mk=m}grp.push(e)});if(grp.length)months.push(grp);
 months.forEach(function(g){if(cur.length&&cur.length+g.length>MAX){pages.push(cur);cur=[]}while(g.length>MAX){if(cur.length){pages.push(cur);cur=[]}pages.push(g.slice(0,MAX));g=g.slice(MAX)}cur=cur.concat(g)});if(cur.length)pages.push(cur);
 pages.forEach(function(EV,pi){S.push({sec:1,html:K(pi?'':'12','Events')+(pi?'<h2>Still <em>coming up</em>.</h2>':'<h2>What’s <em>coming up</em>.</h2>')+'<div class="evlist'+(CFG.events.length>4?' two':'')+'">'+EV.map(function(e){var d=sd(e.date);return '<div class="ev"><div class="cal"><small>'+(e.cal?esc(e.cal[0]):fmt(d,{month:'short'}))+'</small><b'+(e.cal?' style="font-size:26px;line-height:1.25"':'')+'>'+(e.cal?esc(e.cal[1]):d.getDate())+'</b></div><div><div class="t">'+esc(e.title)+'</div><div class="m">'+(e.when?esc(e.when):fmt(d,{weekday:'long'}))+(e.time?' &middot; '+esc(e.time):'')+(e.place?' &middot; '+esc(e.place):'')+'</div></div>'+(e.host?'<div class="who"><span>Hosted by<br><b style="color:var(--ink)">'+esc(e.host)+'</b></span>'+av(e.host)+'</div>':'')+'</div>'}).join('')+'</div>'+(pi===pages.length-1?'<p class="hint" style="margin-top:24px">All chapter events are on our BAND calendar.</p>':'')})})})()}
+// 8b2 extra slides after events (agenda_config "after_events": [{kicker,h,lead,img}] or [{kicker,h,lead,table:{cols:[..],rows:[[..]],note}}])
+if(CFG.after_events){CFG.after_events.forEach(function(x){var body='';
+ if(x.img){body='<div style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center;margin-top:18px"><img src="'+x.img+'" alt="" style="max-width:100%;max-height:100%;border-radius:18px;box-shadow:0 10px 40px rgba(0,0,0,.18)"></div>'}
+ if(x.table){var T=x.table,half=Math.ceil(T.rows.length/2),cols=[T.rows.slice(0,half),T.rows.slice(half)];
+  body='<div style="display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:16px">'+cols.map(function(rs){return '<div>'+rs.map(function(r,i){return '<div style="display:grid;grid-template-columns:200px 1fr;gap:14px;padding:4px 14px;font-size:17px;line-height:1.2;border-radius:8px;'+(i%2?'':'background:var(--off);')+'"><b>'+esc(r[0])+'</b><span style="color:var(--text)">'+esc(r[1])+'</span></div>'}).join('')+'</div>'}).join('')+'</div>'+(T.note?'<p class="hint" style="margin-top:auto">'+esc(T.note)+'</p>':'')}
+ S.push({sec:1,html:K('',x.kicker||'Events')+(x.h?'<h2>'+x.h+'</h2>':'')+(x.lead?'<p class="lead" style="margin-top:6px;font-size:22px">'+x.lead+'</p>':'')+body})})}
 // 8 next three weeks
 S.push({sec:2,html:K('15','Speaker announcement')+'<h2>Our next <em>three weeks</em>.</h2><div class="next3">'+(nextWeeks.length?nextWeeks.map(function(w){var d=sd(w.date);return '<div class="wk"><div class="when"><b>'+fmt(d,{month:'short',day:'numeric'})+'</b><span>'+fmt(d,{weekday:'short'})+'</span></div><div class="who">'+w.names.map(function(n){var m=find(n);return person(m.Name,m.Classification)}).join('')+'</div></div>'}).join(''):'<p class="lead">Schedule coming soon.</p>')+'</div><p class="hint" style="margin-top:auto">Want to be a backup speaker? Sign up at bnipremierchapter.com</p>'});
 // 8c three more weeks after that
@@ -552,7 +561,9 @@ var more3=up.slice(4,7);if(more3.length){S.push({sec:2,html:K('15','Speaker anno
 // 9 today's speakers
 S.push({sec:2,html:K('15','Feature presentations')+'<h2>Please welcome <em>today’s speakers</em>.</h2><div class="sp-today">'+cur.names.map(function(n,i){var m=find(n);return '<div class="spk"><span class="n">0'+(i+1)+'</span>'+av(m.Name)+'<b>'+esc(m.Name)+'</b><div class="cls">'+esc(m.Classification)+'</div><div class="co">'+esc(m.Company)+'</div></div>'}).join('')+'</div>'});
 // 9b each speaker's presentation (agenda_config "presentations": {name: url or ""})
-if(CFG.presentations){cur.names.forEach(function(n,i){if(!(n in CFG.presentations))return;var m=find(n);var u=CFG.presentations[n];S.push({sec:2,html:K('15','Feature presentation '+(i+1)+' of '+cur.names.length)+'<div class="pres">'+av(m.Name)+'<div><b>'+esc(m.Name)+'</b><div class="cls">'+esc(m.Classification)+'</div><div class="co">'+esc(m.Company)+'</div>'+(u?'<a class="openbtn" href="'+esc(u)+'" target="_blank" rel="noopener">Open presentation &#8599;</a>':'')+'</div></div>'})})}
+if(CFG.presentations){cur.names.forEach(function(n,i){if(!(n in CFG.presentations))return;var m=find(n);var u=CFG.presentations[n];S.push({sec:2,html:K('15','Feature presentation '+(i+1)+' of '+cur.names.length)+'<div class="pres">'+av(m.Name)+'<div><b>'+esc(m.Name)+'</b><div class="cls">'+esc(m.Classification)+'</div><div class="co">'+esc(m.Company)+'</div>'+(u?'<a class="openbtn" href="'+esc(u)+'" target="_blank" rel="noopener">Open presentation &#8599;</a>':'')+'</div></div>'});
+// 9c speaker's slides shown inline, one image per slide (agenda_config "decks": {name: ["deck/x-1.png", ...]})
+if(CFG.decks&&CFG.decks[n]){CFG.decks[n].forEach(function(src,j,a){S.push({sec:2,cls:'deckslide',html:'<img src="'+src+'" alt="'+esc(m.Name)+' slide '+(j+1)+' of '+a.length+'">'})})}})}
 // 11 visitor feedback
 var wall=['Maria Nunez','Bethany Black','Daisy Pineda','Colin Clancy','Jay Shergill','Joseph Barghouthi','Thi Kelley','John Wheeler','John Jorgensen','Marie Zandian','Tom Pavicic','Edward Ciccarelli','Lino Martire','Bryan Russell','Shannon Sevor','Phil Lonardo','Roxanne Salazar','Denise Artache','Sonia Shah','Elliot Foad','Ken Wong'];
 S.push({sec:3,html:K('16','Visitor feedback')+'<h1>Visitors, what did you <em>like about the meeting</em> today?</h1><div class="faces-cap">The members of BNI Premiere</div><div class="faces" style="margin-top:0">'+wall.map(function(n){return '<div title="'+esc(n)+'">'+av(n)+'</div>'}).join('')+'</div>'});

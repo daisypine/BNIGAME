@@ -2052,7 +2052,7 @@
     "date": "2026-12-18",
     "title": "BNI Premiere Holiday Party",
     "time": "6:30 \u2013 9:30 PM",
-    "place": "The Villages Golf & Country Club \u00b7 RSVP required",
+    "place": "Vineyard Center, The Villages Golf & Country Club \u00b7 potluck, free for members & families",
     "host": "Roxanne Salazar"
    },
    {
@@ -2068,6 +2068,729 @@
     "time": "",
     "place": "Dark week \u00b7 back Jan 6",
     "host": ""
+   }
+  ],
+  "presentations": {
+   "Robert Min": "",
+   "John Jorgensen": "",
+   "Bryan Russell": ""
+  },
+  "decks": {
+   "Robert Min": [
+    "deck/min-1.jpg",
+    "deck/min-2.jpg",
+    "deck/min-3.jpg",
+    "deck/min-4.jpg",
+    "deck/min-5.jpg",
+    "deck/min-6.jpg",
+    "deck/min-7.jpg"
+   ],
+   "Bryan Russell": [
+    "deck/russell-1.jpg",
+    "deck/russell-2.jpg",
+    "deck/russell-3.jpg",
+    "deck/russell-4.jpg",
+    "deck/russell-5.jpg",
+    "deck/russell-6.jpg",
+    "deck/russell-7.jpg"
+   ]
+  },
+  "edu_cards": [
+   {
+    "kicker": "Education moment &middot; Shannon Sevor &middot; Part 2",
+    "num": "01",
+    "h": "Become a better <em>networker</em>.",
+    "lead": "Two resources. One core value: Lifelong Learning.",
+    "cards": [
+     {
+      "big": "01",
+      "t": "BNI Academy",
+      "s": "Structured training on referrals, 1-to-1s and networking skills. <b>MyBNI.com</b>"
+     },
+     {
+      "big": "02",
+      "t": "The Official BNI Podcast",
+      "s": "Short lessons and practical ideas from BNI founder Dr. Ivan Misner. <b>BNIPodcast.com</b>"
+     }
+    ],
+    "take": {
+     "cue": "Takeaway",
+     "text": "Learn more. Refer better."
+    }
+   },
+   {
+    "kicker": "Education moment &middot; Shannon Sevor &middot; Part 2",
+    "num": "02",
+    "h": "The <em>1&ndash;1&ndash;1</em> learning challenge.",
+    "lead": "Turn education into action before our next meeting.",
+    "arrows": true,
+    "cards": [
+     {
+      "big": "1",
+      "t": "lesson",
+      "s": "Complete an Academy lesson or listen to a BNI podcast."
+     },
+     {
+      "big": "1",
+      "t": "action",
+      "s": "Apply one idea in your next 1-to-1 or weekly referral ask."
+     },
+     {
+      "big": "1",
+      "t": "record",
+      "s": "Log eligible education credits in BNI Connect."
+     }
+    ],
+    "take": {
+     "cue": "This week",
+     "text": "Learn it. Apply it. Log it."
+    }
+   },
+   {
+    "kicker": "BNI Insider &middot; 001 &middot; Shannon Sevor",
+    "num": "03",
+    "h": "Are you leaving <em>CEUs</em> on the table?",
+    "lead": "60 minutes of eligible BNI education = 1 CEU",
+    "cards": [
+     {
+      "t": "What counts",
+      "s": "BNI Academy, official podcasts, qualifying BNI books and webinars."
+     },
+     {
+      "t": "What does not",
+      "s": "Unrelated professional or licensing education."
+     }
+    ],
+    "note": "12 minutes a day &times; 5 days = 1 CEU",
+    "take": {
+     "cue": "Insider tip",
+     "text": "Know the rules. Stay in the green."
+    }
+   }
+  ],
+  "growth": {
+   "period": "Oct 1 \u2013 Dec 15, 2026",
+   "title": "Q4 so far <em>by the numbers</em>.",
+   "topcap": "Top 5 so far",
+   "pct": true,
+   "breakfast": "Wednesday, Jan 13",
+   "noSummary": true,
+   "rows": [
+    {
+     "n": "John Jussen",
+     "rgi": 0,
+     "rgo": 7,
+     "v": 2,
+     "o": 29,
+     "tyfcb": 72700,
+     "s": 1,
+     "b": false
+    },
+    {
+     "n": "Hubert Gotuaco",
+     "rgi": 0,
+     "rgo": 15,
+     "v": 0,
+     "o": 25,
+     "tyfcb": 10320,
+     "s": 1,
+     "b": false
+    },
+    {
+     "n": "Maria Nunez",
+     "rgi": 15,
+     "rgo": 10,
+     "v": 4,
+     "o": 23,
+     "tyfcb": 11029,
+     "s": 1,
+     "b": false
+    },
+    {
+     "n": "Roxanne Salazar",
+     "rgi": 1,
+     "rgo": 13,
+     "v": 1,
+     "o": 17,
+     "tyfcb": 57226,
+     "s": 0.8444,
+     "b": false
+    },
+    {
+     "n": "Bethany Black",
+     "rgi": 0,
+     "rgo": 5,
+     "v": 3,
+     "o": 19,
+     "tyfcb": 23278,
+     "s": 0.8333,
+     "b": false
+    },
+    {
+     "n": "Ken Wong",
+     "rgi": 1,
+     "rgo": 0,
+     "v": 1,
+     "o": 21,
+     "tyfcb": 10566,
+     "s": 0.8333,
+     "b": false
+    },
+    {
+     "n": "Elliot Foad",
+     "rgi": 1,
+     "rgo": 2,
+     "v": 0,
+     "o": 19,
+     "tyfcb": 3100,
+     "s": 0.7778,
+     "b": false
+    },
+    {
+     "n": "Shannon Sevor",
+     "rgi": 5,
+     "rgo": 1,
+     "v": 0,
+     "o": 18,
+     "tyfcb": 3450,
+     "s": 0.7556,
+     "b": false
+    },
+    {
+     "n": "Daisy Pineda",
+     "rgi": 0,
+     "rgo": 0,
+     "v": 1,
+     "o": 19,
+     "tyfcb": 100,
+     "s": 0.7444,
+     "b": false
+    },
+    {
+     "n": "Edward Ciccarelli",
+     "rgi": 1,
+     "rgo": 4,
+     "v": 1,
+     "o": 17,
+     "tyfcb": 100,
+     "s": 0.7333,
+     "b": false
+    },
+    {
+     "n": "Jason Smith",
+     "rgi": 0,
+     "rgo": 1,
+     "v": 0,
+     "o": 18,
+     "tyfcb": 46,
+     "s": 0.7111,
+     "b": false
+    },
+    {
+     "n": "Orlando Nevarez",
+     "rgi": 4,
+     "rgo": 1,
+     "v": 0,
+     "o": 15,
+     "tyfcb": 14794,
+     "s": 0.6667,
+     "b": false
+    },
+    {
+     "n": "Thi Kelley",
+     "rgi": 2,
+     "rgo": 0,
+     "v": 0,
+     "o": 16,
+     "tyfcb": 1036,
+     "s": 0.6556,
+     "b": false
+    },
+    {
+     "n": "John Jorgensen",
+     "rgi": 1,
+     "rgo": 7,
+     "v": 0,
+     "o": 14,
+     "tyfcb": 1850,
+     "s": 0.6444,
+     "b": false
+    },
+    {
+     "n": "Mike Caulkins",
+     "rgi": 1,
+     "rgo": 0,
+     "v": 1,
+     "o": 13,
+     "tyfcb": 7112,
+     "s": 0.5667,
+     "b": false
+    },
+    {
+     "n": "Colin Clancy",
+     "rgi": 2,
+     "rgo": 5,
+     "v": 2,
+     "o": 9,
+     "tyfcb": 9853,
+     "s": 0.4889,
+     "b": false
+    },
+    {
+     "n": "John Wheeler",
+     "rgi": 0,
+     "rgo": 8,
+     "v": 1,
+     "o": 8,
+     "tyfcb": 13072,
+     "s": 0.4778,
+     "b": false
+    },
+    {
+     "n": "Michael McIlrath",
+     "rgi": 2,
+     "rgo": 0,
+     "v": 0,
+     "o": 10,
+     "tyfcb": 5900,
+     "s": 0.4667,
+     "b": false
+    },
+    {
+     "n": "Keith Nisby",
+     "rgi": 0,
+     "rgo": 2,
+     "v": 0,
+     "o": 11,
+     "tyfcb": 4280,
+     "s": 0.4556,
+     "b": false
+    },
+    {
+     "n": "Phil Lonardo",
+     "rgi": 0,
+     "rgo": 7,
+     "v": 0,
+     "o": 6,
+     "tyfcb": 2016,
+     "s": 0.3889,
+     "b": false
+    },
+    {
+     "n": "Clifford Shaw",
+     "rgi": 0,
+     "rgo": 1,
+     "v": 0,
+     "o": 8,
+     "tyfcb": 2320,
+     "s": 0.3889,
+     "b": false
+    },
+    {
+     "n": "Felipe Miguel Mejia",
+     "rgi": 3,
+     "rgo": 3,
+     "v": 0,
+     "o": 6,
+     "tyfcb": 17855,
+     "s": 0.3778,
+     "b": false
+    },
+    {
+     "n": "Mario Renteria",
+     "rgi": 1,
+     "rgo": 1,
+     "v": 0,
+     "o": 7,
+     "tyfcb": 600394,
+     "s": 0.3667,
+     "b": false
+    },
+    {
+     "n": "Sean McCarthy",
+     "rgi": 0,
+     "rgo": 2,
+     "v": 0,
+     "o": 8,
+     "tyfcb": 30485,
+     "s": 0.3556,
+     "b": false
+    },
+    {
+     "n": "Marie Zandian",
+     "rgi": 1,
+     "rgo": 6,
+     "v": 0,
+     "o": 5,
+     "tyfcb": 3176,
+     "s": 0.3333,
+     "b": false
+    },
+    {
+     "n": "Jeannette Marsala",
+     "rgi": 2,
+     "rgo": 1,
+     "v": 0,
+     "o": 5,
+     "tyfcb": 3505,
+     "s": 0.2889,
+     "b": false
+    },
+    {
+     "n": "Aman Thakral",
+     "rgi": 0,
+     "rgo": 1,
+     "v": 2,
+     "o": 4,
+     "tyfcb": 2000,
+     "s": 0.2778,
+     "b": false
+    },
+    {
+     "n": "Denise Artache",
+     "rgi": 0,
+     "rgo": 4,
+     "v": 0,
+     "o": 4,
+     "tyfcb": 4060,
+     "s": 0.2667,
+     "b": false
+    },
+    {
+     "n": "Alton Thompson",
+     "rgi": 1,
+     "rgo": 2,
+     "v": 0,
+     "o": 5,
+     "tyfcb": 0,
+     "s": 0.2444,
+     "b": false
+    },
+    {
+     "n": "Marco Cerda",
+     "rgi": 0,
+     "rgo": 0,
+     "v": 0,
+     "o": 3,
+     "tyfcb": 0,
+     "s": 0.2,
+     "b": false
+    },
+    {
+     "n": "Vijay Ubhayaker",
+     "rgi": 3,
+     "rgo": 3,
+     "v": 1,
+     "o": 1,
+     "tyfcb": 10695,
+     "s": 0.2,
+     "b": false
+    },
+    {
+     "n": "Sailosi Taunaholo",
+     "rgi": 0,
+     "rgo": 0,
+     "v": 0,
+     "o": 3,
+     "tyfcb": 2517,
+     "s": 0.1889,
+     "b": false
+    },
+    {
+     "n": "Angelo DeSando",
+     "rgi": 0,
+     "rgo": 2,
+     "v": 1,
+     "o": 2,
+     "tyfcb": 5350,
+     "s": 0.1667,
+     "b": false
+    },
+    {
+     "n": "Jennifer Isensee",
+     "rgi": 2,
+     "rgo": 0,
+     "v": 0,
+     "o": 2,
+     "tyfcb": 20070,
+     "s": 0.1556,
+     "b": false
+    },
+    {
+     "n": "Ralph Gomez",
+     "rgi": 0,
+     "rgo": 0,
+     "v": 0,
+     "o": 3,
+     "tyfcb": 3266,
+     "s": 0.1444,
+     "b": false
+    },
+    {
+     "n": "Stephen Hartman",
+     "rgi": 0,
+     "rgo": 0,
+     "v": 0,
+     "o": 0,
+     "tyfcb": 3020,
+     "s": 0.1111,
+     "b": false
+    },
+    {
+     "n": "Sonia Shah",
+     "rgi": 3,
+     "rgo": 0,
+     "v": 0,
+     "o": 14,
+     "tyfcb": 455,
+     "s": 0.5778,
+     "b": true
+    },
+    {
+     "n": "Bryan Russell",
+     "rgi": 1,
+     "rgo": 2,
+     "v": 0,
+     "o": 13,
+     "tyfcb": 300,
+     "s": 0.5667,
+     "b": true
+    },
+    {
+     "n": "Jay Shergill",
+     "rgi": 0,
+     "rgo": 0,
+     "v": 1,
+     "o": 12,
+     "tyfcb": 250,
+     "s": 0.5111,
+     "b": true
+    },
+    {
+     "n": "Robert Min",
+     "rgi": 0,
+     "rgo": 0,
+     "v": 0,
+     "o": 12,
+     "tyfcb": 100,
+     "s": 0.5,
+     "b": true
+    },
+    {
+     "n": "Tom Pavicic",
+     "rgi": 0,
+     "rgo": 1,
+     "v": 0,
+     "o": 10,
+     "tyfcb": 0,
+     "s": 0.4444,
+     "b": true
+    },
+    {
+     "n": "David Nasseri",
+     "rgi": 2,
+     "rgo": 2,
+     "v": 2,
+     "o": 8,
+     "tyfcb": 0,
+     "s": 0.4333,
+     "b": true
+    },
+    {
+     "n": "Ramji Digumarthi",
+     "rgi": 0,
+     "rgo": 3,
+     "v": 0,
+     "o": 8,
+     "tyfcb": 450,
+     "s": 0.4,
+     "b": true
+    },
+    {
+     "n": "Marcus Araiza",
+     "rgi": 0,
+     "rgo": 2,
+     "v": 2,
+     "o": 8,
+     "tyfcb": 1050,
+     "s": 0.3889,
+     "b": true
+    },
+    {
+     "n": "Joseph Barghouthi",
+     "rgi": 0,
+     "rgo": 1,
+     "v": 0,
+     "o": 7,
+     "tyfcb": 100,
+     "s": 0.3222,
+     "b": true
+    },
+    {
+     "n": "Lino Martire",
+     "rgi": 2,
+     "rgo": 1,
+     "v": 0,
+     "o": 2,
+     "tyfcb": 1000,
+     "s": 0.1778,
+     "b": true
+    }
+   ],
+   "notes": [
+    "Report covers Oct 1 \u2013 Dec 15",
+    "Quarter ends Dec 31 \u00b7 final results Jan 6",
+    "Over $1,500 TYFCB per quarter keeps you off the list",
+    "New members (under 6 months) are exempt",
+    "Breakfast: Wednesday, Jan 13, 2027"
+   ]
+  },
+  "after_events": [
+   {
+    "kicker": "Events &middot; Friday, Dec 18",
+    "img": "holiday-party.jpg"
+   },
+   {
+    "kicker": "Events &middot; Holiday party potluck",
+    "h": "Who\u2019s bringing <em>what</em>.",
+    "lead": "Phil is passing a paper copy around: check your dish or note any change. Plan for 6\u20138 servings.",
+    "table": {
+     "rows": [
+      [
+       "Marcus Araiza",
+       "Chips, salsa & guacamole / roasted broccoli"
+      ],
+      [
+       "Denise Artache",
+       "Roasted vegetables / stuffed bell peppers"
+      ],
+      [
+       "Joseph Barghouthi",
+       "Mashed potatoes"
+      ],
+      [
+       "Bethany Black",
+       "Tentative \u00b7 add dish if attending"
+      ],
+      [
+       "Ramji Digumarthi",
+       "Vegetable samosas"
+      ],
+      [
+       "Elliot Foad",
+       "Cheese and crackers"
+      ],
+      [
+       "Ralph Gomez",
+       "Pizza"
+      ],
+      [
+       "Hubert Gotuaco",
+       "Chinese pizza"
+      ],
+      [
+       "Steve Hartman",
+       "Salad"
+      ],
+      [
+       "John Jorgensen",
+       "Pigs in a blanket"
+      ],
+      [
+       "Phil Lonardo",
+       "Chicken Alfredo tortellini"
+      ],
+      [
+       "Jeannette Marsala",
+       "Dessert \u00b7 Christmas cookies or another favorite"
+      ],
+      [
+       "Felipe Mejia",
+       "Tamales"
+      ],
+      [
+       "Robert Min",
+       "Shrimp cocktail"
+      ],
+      [
+       "Keith Nisby",
+       "Gluten-free & dairy-free side"
+      ],
+      [
+       "Orlando Nevarez",
+       "Scalloped potatoes"
+      ],
+      [
+       "Maria Nunez",
+       "Fruit platter without kiwi"
+      ],
+      [
+       "Luis Ortiz",
+       "Dessert \u00b7 please confirm"
+      ],
+      [
+       "Tom Pavicic",
+       "Chicken pasta"
+      ],
+      [
+       "Daisy Pineda",
+       "Steamed green beans & roasted carrots"
+      ],
+      [
+       "Lizza Popova",
+       "Pie"
+      ],
+      [
+       "Mario Renteria",
+       "Contribution received \u00b7 no dish needed"
+      ],
+      [
+       "Roxanne Salazar",
+       "Flexible \u00b7 add your dish"
+      ],
+      [
+       "Shannon Sevor",
+       "Fried chicken"
+      ],
+      [
+       "Sonia Shah",
+       "Assorted Cocoa Cumin cookies"
+      ],
+      [
+       "Clifford Shaw",
+       "Lasagna"
+      ],
+      [
+       "Jason Smith",
+       "Caprese skewers"
+      ],
+      [
+       "Sailosi Taunaholo",
+       "Roast pig"
+      ],
+      [
+       "Aman Thakral",
+       "Vegetarian dish or contribution \u00b7 please choose"
+      ],
+      [
+       "Alton Thompson",
+       "Dinner rolls"
+      ],
+      [
+       "Vijay Ubhayaker",
+       "Indian chicken dish"
+      ],
+      [
+       "John Wheeler",
+       "Arepas"
+      ],
+      [
+       "Ken Wong",
+       "Appetizer if attending"
+      ]
+     ],
+     "note": "BNI provides beverages \u00b7 please label ingredients and bring a serving utensil"
+    }
    }
   ]
  }
