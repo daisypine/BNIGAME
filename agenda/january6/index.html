@@ -44,6 +44,20 @@ h1 em,h2 em{font-style:normal;color:var(--red)}
 .title-slide .right .big{font-size:120px;font-weight:700;letter-spacing:-4px;line-height:.9}
 .title-slide .right .sm{font-size:30px;margin-top:20px;opacity:.9;line-height:1.45}
 .title-slide .right hr{border:0;border-top:2px solid rgba(255,255,255,.35);margin:40px 0}
+.title-slide .cd{cursor:pointer;user-select:none}
+.title-slide .cd .big{font-variant-numeric:tabular-nums}
+.title-slide .cd.run #cdlbl{opacity:1}
+.title-slide .cd.done .big{animation:cdpulse 1s ease-in-out infinite}
+@keyframes cdpulse{50%{opacity:.35}}
+.agl{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(8,auto);column-gap:60px;row-gap:6px;margin-top:34px}
+.agi{display:grid;grid-template-columns:110px 80px 1fr;align-items:baseline;padding:12px 18px;border-radius:12px;font-size:27px}
+.agi:nth-child(odd){background:var(--off)}
+.agi .t{color:var(--red);font-weight:700}
+.agi .n{color:var(--muted);font-weight:700;font-size:20px;letter-spacing:1px}
+.agi .l{font-weight:600}
+html.m .agl{grid-template-columns:1fr;grid-auto-flow:row;grid-template-rows:none;margin-top:14px}
+html.m .agi{grid-template-columns:52px 46px 1fr;font-size:15px;padding:7px 10px}
+html.m .agi .n{font-size:12px}
 /* stats */
 .stats{display:grid;grid-template-columns:repeat(5,1fr);gap:22px;margin-top:56px}
 .stat{border-top:6px solid var(--red);padding-top:22px}
@@ -391,7 +405,10 @@ function K(num,label){return '<div class="kicker">'+(num?'<span class="num">'+nu
 var S=[];
 function qrCard(){return '<div class="qrcard"><div class="qr">'+QR+'</div><div><b>Scan to meet our members</b><span>See every member, save their contact to your phone, and apply to join.</span><div class="url">bnipremierchapter.com</div></div></div>'}
 // 0 title
-S.push({sec:0,cls:'title-slide',html:'<div class="left"><img class="logo" src="'+LOGO+'" alt="BNI"><div class="kicker">Weekly meeting</div><h1>BNI <em>Premiere</em></h1><div class="date">'+fmt(mdate,{weekday:'long',month:'long',day:'numeric',year:'numeric'})+'</div></div><div class="right"><div class="big">7:00</div><div class="sm">Wednesdays &middot; In person<br>Bogey’s Pizza Co, San Jose</div><hr><div class="sm">Please take your seats<br>and silence your devices.</div></div>'});
+S.push({sec:0,cls:'title-slide',html:'<div class="left"><img class="logo" src="'+LOGO+'" alt="BNI"><div class="kicker">Weekly meeting</div><h1>BNI <em>Premiere</em></h1><div class="date">'+fmt(mdate,{weekday:'long',month:'long',day:'numeric',year:'numeric'})+'</div></div><div class="right"><div class="cd" id="cd" title="Click (or press T) to start or reset"><div class="big" id="cdnum">10:00</div><div class="sm" id="cdlbl">Open networking &middot; click to start the timer</div></div><hr><div class="sm">Wednesdays &middot; 7:00 AM &middot; In person<br>Bogey’s Pizza Co, San Jose</div><div class="sm" style="margin-top:18px">Please take your seats<br>and silence your devices.</div></div>'});
+// 0b today's agenda (run of show)
+var AG=[['7:00','','Open networking'],['7:15','01','Call to order'],['','02','Welcome visitors'],['','03','BNI and our vision'],['','04','Our leadership team'],['','05','Education moment'],['','06','Business cards'],['','08','Member introductions'],['','09–14','Leadership reports'],['','15','Feature presentations'],['','16','Visitor feedback'],['8:15','17','Referrals, testimonials &amp; TYFCB'],['','18','Visitor statement'],['','19','Door prize drawing'],['','20','Trophy &amp; recognition'],['8:30','21','Closing']];
+S.push({sec:0,html:K('','Today’s agenda')+'<h2>How our meeting <em>runs</em>.</h2><div class="agl">'+AG.map(function(a){return '<div class="agi"><span class="t">'+a[0]+'</span><span class="n">'+a[1]+'</span><span class="l">'+a[2]+'</span></div>'}).join('')+'</div>'});
 // 1 call to order
 S.push({sec:0,html:K('01','Call to order','7:15 AM')+'<h1>Welcome to <em>BNI Premiere</em>.</h1><p class="lead">Please take your seats and silence your devices.</p><div class="grow"></div><div class="givers"><div class="gg">Givers Gain</div><p>If I give business to the members of my chapter, business will come back to me.</p></div>'});
 // 2 visitors
@@ -581,7 +598,7 @@ function show(i){idx=Math.max(0,Math.min(slides.length-1,i));slides.forEach(func
  history.replaceState(null,'','#'+(idx+1));resetTimer()}
 function fit(){var mob=window.innerWidth<820;document.documentElement.classList.toggle('m',mob);if(mob){deck.style.transform='none';return}var s=Math.min(window.innerWidth/1600,window.innerHeight/900);deck.style.transform='scale('+s+')'}
 window.addEventListener('resize',function(){fit();if(!tx)resetTimer()});fit();
-document.addEventListener('keydown',function(e){if(['ArrowRight','PageDown',' ','Enter'].indexOf(e.key)>-1){e.preventDefault();show(idx+1)}else if(['ArrowLeft','PageUp','Backspace'].indexOf(e.key)>-1){e.preventDefault();show(idx-1)}else if(e.key==='Home')show(0);else if(e.key==='End')show(slides.length-1);else if(e.key==='f'||e.key==='F')toggleFs();else if(e.key==='t'||e.key==='T')startTimer()});
+document.addEventListener('keydown',function(e){if(['ArrowRight','PageDown',' ','Enter'].indexOf(e.key)>-1){e.preventDefault();show(idx+1)}else if(['ArrowLeft','PageUp','Backspace'].indexOf(e.key)>-1){e.preventDefault();show(idx-1)}else if(e.key==='Home')show(0);else if(e.key==='End')show(slides.length-1);else if(e.key==='f'||e.key==='F')toggleFs();else if(e.key==='t'||e.key==='T'){if(S[idx].cls==='title-slide')cdToggle();else startTimer()}});
 document.getElementById('prev').onclick=function(){show(idx-1)};document.getElementById('next').onclick=function(){show(idx+1)};
 function toggleFs(){if(!document.fullscreenElement)document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();else document.exitFullscreen()}
 document.getElementById('fs').onclick=toggleFs;document.addEventListener('dblclick',function(){if(!document.documentElement.classList.contains('m'))toggleFs()});
@@ -590,5 +607,11 @@ function startTimer(){var r=document.getElementById('ring');if(!r||(!r.closest('
  tx=setInterval(function(){var left=Math.max(0,end-Date.now());document.getElementById('tnum').textContent=Math.ceil(left/1000);document.getElementById('arc').style.strokeDashoffset=339.3*(1-left/15000);
   if(left<=0){clearInterval(tx);r.classList.add('done');document.getElementById('tlbl').textContent='Time!'}},100)}
 var _r=document.getElementById('ring');if(_r)_r.onclick=startTimer;
+var cdT=null,cdEl=document.getElementById('cd');
+function cdReset(){clearInterval(cdT);cdT=null;cdEl.classList.remove('run','done');document.getElementById('cdnum').textContent='10:00';document.getElementById('cdlbl').innerHTML='Open networking &middot; '+(document.documentElement.classList.contains('m')?'tap':'click')+' to start the timer'}
+function cdToggle(){if(cdT||cdEl.classList.contains('done')){cdReset();return}var end=Date.now()+600000;cdEl.classList.add('run');document.getElementById('cdlbl').innerHTML='Open networking &middot; we start soon';
+ cdT=setInterval(function(){var t=Math.max(0,Math.ceil((end-Date.now())/1000));document.getElementById('cdnum').textContent=Math.floor(t/60)+':'+('0'+t%60).slice(-2);
+  if(!t){clearInterval(cdT);cdT=null;cdEl.classList.remove('run');cdEl.classList.add('done');document.getElementById('cdlbl').textContent='Please take your seats!'}},250)}
+if(cdEl)cdEl.onclick=cdToggle;
 show(idx);
 </script></body></html>

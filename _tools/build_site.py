@@ -177,6 +177,12 @@ a.site:hover{border-color:var(--red);box-shadow:0 10px 30px rgba(196,36,42,.08)}
 .site-url{font-size:13.5px;color:var(--red);font-weight:600;margin-top:2px;word-break:break-all}
 .site p{font-size:14px;line-height:1.55;margin-top:10px}
 @media(max-width:860px){.navlink{display:none}}
+.m-agenda{display:none}
+@media(max-width:720px){.m-agenda{display:block;padding:34px 0 10px}.m-agenda h2{font-size:26px;font-weight:800;color:var(--ink);letter-spacing:-.5px;margin:4px 0 14px}
+.ag-list{list-style:none;margin:0;padding:0;border-radius:14px;overflow:hidden;border:1px solid rgba(0,0,0,.08)}
+.ag-list li{display:grid;grid-template-columns:52px 1fr;gap:8px;padding:10px 14px;font-size:15px;background:#fff}.ag-list li:nth-child(odd){background:#F6F4F1}
+.ag-t{color:#C4242A;font-weight:700}
+.ag-btn{display:block;text-align:center;margin-top:14px;background:#C4242A;color:#fff;font-weight:700;border-radius:999px;padding:13px 18px;text-decoration:none}}
 @media(max-width:720px){.meet{max-width:none;width:100%}.hero-stats{gap:26px}}
 
 /* footer */
@@ -219,6 +225,12 @@ a.site:hover{border-color:var(--red);box-shadow:0 10px 30px rgba(196,36,42,.08)}
     </div>
   </div>
 </div></header>
+
+<section class="m-agenda" id="agenda"><div class="wrap">
+  <div class="eyebrow">Wednesdays &middot; 7:00 AM</div><h2>Meeting agenda</h2>
+  <ol class="ag-list">__AGITEMS__</ol>
+  <a class="ag-btn" id="ag-btn" href="agenda/">Open this week's slides &rarr;</a>
+</div></section>
 
 <section class="speakers" id="speakers" hidden><div class="wrap">
   <div class="sec-head"><div><div class="eyebrow">Weekly presentations</div><h2>This week's speakers</h2></div><div class="when" id="sp-date"></div></div>
@@ -344,9 +356,11 @@ function initSpeakers(){var t=new Date();t.setHours(0,0,0,0);
  document.getElementById('speakers').hidden=false}
 
 init();initSpeakers();
+(function(){var A=__AGENDAS__,now=Date.now();var up=A.filter(function(a){var p=a.date.split('-');return new Date(+p[0],p[1]-1,+p[2],8,30).getTime()>now});if(up.length)document.getElementById('ag-btn').href='agenda/'+up[0].slug+'/'})();
 document.querySelectorAll('.ld .avatar').forEach(function(el){var n=el.getAttribute('data-name');el.outerHTML=avatar(n)});
 </script></body></html>
 """
-h = HTML.replace("__MAPS__", "https://www.google.com/maps/search/?api=1&query=Bogey%27s+Pizza+Co+5039+Almaden+Expy+San+Jose+CA+95118").replace("__OFFICIAL__", "https://bnisfbay.com/ca-santa-clara-premiere/en-US/index").replace("__LOGO__", logo64).replace("__VISIT__", VISIT).replace("__MEMBERS__", members_line)
+AG_ITEMS = '<li><span class="ag-t">7:00</span><span>Open networking</span></li><li><span class="ag-t">7:15</span><span>Call to order</span></li><li><span class="ag-t"></span><span>Welcome visitors</span></li><li><span class="ag-t"></span><span>BNI and our vision</span></li><li><span class="ag-t"></span><span>Our leadership team</span></li><li><span class="ag-t"></span><span>Education moment</span></li><li><span class="ag-t"></span><span>Business cards</span></li><li><span class="ag-t"></span><span>Member introductions</span></li><li><span class="ag-t"></span><span>Leadership reports</span></li><li><span class="ag-t"></span><span>Feature presentations</span></li><li><span class="ag-t"></span><span>Visitor feedback</span></li><li><span class="ag-t">8:15</span><span>Referrals, testimonials &amp; TYFCB</span></li><li><span class="ag-t"></span><span>Visitor statement</span></li><li><span class="ag-t"></span><span>Door prize drawing</span></li><li><span class="ag-t"></span><span>Trophy &amp; recognition</span></li><li><span class="ag-t">8:30</span><span>Closing</span></li>'
+h = HTML.replace("__MAPS__", "https://www.google.com/maps/search/?api=1&query=Bogey%27s+Pizza+Co+5039+Almaden+Expy+San+Jose+CA+95118").replace("__OFFICIAL__", "https://bnisfbay.com/ca-santa-clara-premiere/en-US/index").replace("__LOGO__", logo64).replace("__VISIT__", VISIT).replace("__MEMBERS__", members_line).replace("__AGITEMS__", AG_ITEMS).replace("__AGENDAS__", open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"agendas.json")).read().strip())
 open(out, "w", encoding="utf-8").write(h)
 print("written", len(h))

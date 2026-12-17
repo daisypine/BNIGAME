@@ -22,6 +22,8 @@ Never rebuild a past meeting's agenda — those are frozen archives.
 
 ## Speaker lists show only the next three weeks (site and agenda), per Daisy Dec 15 2026
 
+## Title slide has a 10-minute networking timer (click or T). Slide 2 is the run-of-show agenda (AG list in build_agenda.py); the homepage shows the same list on mobile only (AG_ITEMS in build_site.py). Keep both lists in sync.
+
 ## The site rolls over by itself
 The homepage shows a meeting as "this week" until 8:30 AM on meeting day, then automatically switches to the next week. No rebuild needed for that.
 
