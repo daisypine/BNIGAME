@@ -284,6 +284,7 @@ a.site:hover{border-color:var(--red);box-shadow:0 10px 30px rgba(196,36,42,.08)}
   <img src="data:image/png;base64,__LOGO__" alt="BNI">
   <div>BNI Premiere &middot; Wednesdays 7:00 AM at Bogey's Pizza Co, San Jose &middot; Part of BNI SF Bay Region</div>
   <div style="display:flex;gap:18px;flex-wrap:wrap"><a href="__VISIT__" target="_blank" rel="noopener">Visit as a guest &rarr;</a><a href="https://bnisfbay.com/en-US/apply" target="_blank" rel="noopener">Apply to join &rarr;</a></div>
+  <div style="flex-basis:100%">Designed and developed by <a href="https://kaizenagency.org/" target="_blank" rel="noopener">Kaizen Agency</a></div>
 </div></footer>
 
 <script>
